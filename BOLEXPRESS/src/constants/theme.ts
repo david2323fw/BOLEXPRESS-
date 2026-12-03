@@ -63,3 +63,26 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+/**
+ * En web la barra de pestañas es flotante (position: absolute), así que el
+ * contenido desplazable necesita espacio extra abajo para no quedar tapado.
+ */
+export const WebTabBarSpace = Platform.OS === 'web' ? 110 : 0;
+
+/** Colores de marca de BOLEXPRESS. */
+export const Palette = {
+  primary: '#FF6600',
+  primaryDark: '#E65C00',
+  accent: '#F07819',
+  white: '#FFFFFF',
+  success: '#28A65A',
+  successLight: '#E9F8ED',
+  dark: '#333333',
+  text: '#292929',
+  textMuted: '#888888',
+  border: '#EEEEEE',
+  borderLight: '#DDDDDD',
+  surfaceSoft: '#FFF1E6',
+  onPrimaryMuted: '#FFE5D2',
+} as const;
