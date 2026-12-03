@@ -57,7 +57,12 @@ export default function ShipmentFormScreen() {
       />
 
       <LocationPicker location={form.location} onPick={form.pickLocation} />
-      <PhotoPicker hasPhoto={form.hasPhoto} onToggle={form.togglePhoto} />
+      <PhotoPicker
+        photos={form.photoPicker.photos}
+        canAddMore={form.photoPicker.canAddMore}
+        onAdd={form.photoPicker.addPhoto}
+        onRemove={form.photoPicker.removePhoto}
+      />
 
       <DistanceStepper
         distanceKm={form.distanceKm}

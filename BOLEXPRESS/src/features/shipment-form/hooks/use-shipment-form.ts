@@ -10,6 +10,7 @@ import {
 } from '../constants/vehicles';
 import { calculatePrice } from '../utils/pricing';
 import { validateShipmentForm } from '../utils/validation';
+import { usePhotoPicker } from './use-photo-picker';
 
 /** Toda la lógica y el estado del formulario "Solicitar envío". */
 export function useShipmentForm() {
@@ -18,7 +19,7 @@ export function useShipmentForm() {
   const [recipientCode, setRecipientCode] = useState('');
   const [recipientPhone, setRecipientPhone] = useState('');
   const [location, setLocation] = useState('');
-  const [hasPhoto, setHasPhoto] = useState(false);
+  const photoPicker = usePhotoPicker();
 
   const [vehicle, setVehicle] = useState<VehicleId | null>(null);
   const [distanceKm, setDistanceKm] = useState(DEFAULT_DISTANCE_KM);
@@ -35,7 +36,6 @@ export function useShipmentForm() {
   };
 
   const pickLocation = () => setLocation(MOCK_SELECTED_LOCATION);
-  const togglePhoto = () => setHasPhoto((value) => !value);
 
   const submit = () => {
     const error = validateShipmentForm({
@@ -73,8 +73,7 @@ export function useShipmentForm() {
     },
     location,
     pickLocation,
-    hasPhoto,
-    togglePhoto,
+    photoPicker,
     distanceKm,
     increaseDistance: () => changeDistance(1),
     decreaseDistance: () => changeDistance(-1),
