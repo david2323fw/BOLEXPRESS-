@@ -1,0 +1,91 @@
+import * as ImagePicker from 'expo-image-picker';
+import { useState } from 'react';
+import { Alert, Platform } from 'react-native';
+
+import { showAlert } from '@/utils/show-alert';
+
+export const MAX_PACKAGE_PHOTOS = 3;
+
+export type PackagePhoto = {
+  uri: string;
+  width: number;
+  height: number;
+  fileName?: string | null;
+  mimeType?: string;
+  /** Sólo en web: el File original, útil para subirlo con FormData. */
+  file?: File;
+};
+
+const PICKER_OPTIONS: ImagePicker.ImagePickerOptions = {
+  mediaTypes: ['images'],
+  quality: 0.7,
+};
+
+function toPackagePhoto(asset: ImagePicker.ImagePickerAsset): PackagePhoto {
+  return {
+    uri: asset.uri,
+    width: asset.width,
+    height: asset.height,
+    fileName: asset.fileName,
+    mimeType: asset.mimeType,
+    file: asset.file,
+  };
+}
+
+/** Estado y acciones para adjuntar fotos del paquete (galería o cámara). */
+export function usePhotoPicker() {
+  const [photos, setPhotos] = useState<PackagePhoto[]>([]);
+  const remaining = MAX_PACKAGE_PHOTOS - photos.length;
+
+  const addAssets = (result: ImagePicker.ImagePickerResult) => {
+    if (result.canceled) return;
+    const picked = result.assets.map(toPackagePhoto);
+    setPhotos((current) => [...current, ...picked].slice(0, MAX_PACKAGE_PHOTOS));
+  };
+
+  const pickFromLibrary = async () => {
+    // Abrir la galería no requiere permiso.
+    const result = await ImagePicker.launchImageLibraryAsync({
+      ...PICKER_OPTIONS,
+      allowsMultipleSelection: true,
+      selectionLimit: remaining,
+    });
+    addAssets(result);
+  };
+
+  const takePhoto = async () => {
+    const { granted } = await ImagePicker.requestCameraPermissionsAsync();
+    if (!granted) {
+      showAlert('Permiso necesario', 'Activa el acceso a la cámara para tomar una foto del paquete.');
+      return;
+    }
+
+    const result = await ImagePicker.launchCameraAsync(PICKER_OPTIONS);
+    addAssets(result);
+  };
+
+  /** Pregunta el origen de la foto. En web sólo existe "elegir archivo". */
+  const addPhoto = () => {
+    if (remaining <= 0) {
+      showAlert('Límite alcanzado', `Puedes adjuntar hasta ${MAX_PACKAGE_PHOTOS} fotos.`);
+      return;
+    }
+
+    if (Platform.OS === 'web') {
+      pickFromLibrary();
+      return;
+    }
+
+    Alert.alert('Agregar fotografía', '¿De dónde quieres obtener la foto?', [
+      { text: 'Galería', onPress: pickFromLibrary },
+      { text: 'Cámara', onPress: takePhoto },
+      { text: 'Cancelar', style: 'cancel' },
+    ]);
+  };
+
+  const removePhoto = (uri: string) => {
+    setPhotos((current) => current.filter((photo) => photo.uri !== uri));
+  };
+
+  return { photos, addPhoto, removePhoto, canAddMore: remaining > 0 };
+}
