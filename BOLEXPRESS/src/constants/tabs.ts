@@ -6,7 +6,7 @@ import type { ImageSourcePropType } from 'react-native';
  */
 export type AppTab = {
   name: string;
-  href: '/' | '/explore' | '/formulario' | '/mapa';
+  href: '/' | '/explore' | '/formulario' | '/provincial' | '/mapa';
   label: string;
   icon: ImageSourcePropType;
 };
@@ -28,6 +28,12 @@ export const APP_TABS: AppTab[] = [
     name: 'formulario',
     href: '/formulario',
     label: 'Formulario',
+    icon: require('@/assets/images/tabIcons/explore.png'),
+  },
+  {
+    name: 'provincial',
+    href: '/provincial',
+    label: 'Provincial',
     icon: require('@/assets/images/tabIcons/explore.png'),
   },
   {
