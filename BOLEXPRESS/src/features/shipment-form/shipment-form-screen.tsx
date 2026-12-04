@@ -1,5 +1,7 @@
+import { router } from 'expo-router';
 import { ScrollView, Text } from 'react-native';
 
+import { useAppData } from '@/features/app-data/app-data-provider';
 import { FormHeader } from './components/form-header';
 import { TextField } from './components/form-field';
 import { CityLocationPicker } from './components/city-location-picker';
@@ -7,11 +9,12 @@ import { OrderSummary } from './components/order-summary';
 import { PhotoPicker } from './components/photo-picker';
 import { SenderCode } from './components/sender-code';
 import { VehicleSelector } from './components/vehicle-selector';
-import { MOCK_SENDER_CODE, RECIPIENT_CODE_LENGTH } from './constants/vehicles';
+import { RECIPIENT_CODE_LENGTH } from './constants/vehicles';
 import { useShipmentForm } from './hooks/use-shipment-form';
 import { styles } from './shipment-form-screen.styles';
 
 export default function ShipmentFormScreen() {
+  const { user } = useAppData();
   const form = useShipmentForm();
   const { fields } = form;
 
@@ -24,7 +27,7 @@ export default function ShipmentFormScreen() {
     >
       <FormHeader />
 
-      <SenderCode code={MOCK_SENDER_CODE} />
+      <SenderCode code={user?.senderCode ?? '----'} />
 
       <TextField
         label="Nombre del paquete"
@@ -75,6 +78,9 @@ export default function ShipmentFormScreen() {
         vehicle={form.vehicle}
         total={form.total}
         showRequestButton
+        onRequest={() => {
+          if (form.submit()) router.navigate('/explore');
+        }}
       />
 
       <Text style={styles.footer}>BOLEXPRESS - Transporte seguro y confiable</Text>

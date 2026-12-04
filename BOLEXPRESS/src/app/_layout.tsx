@@ -4,6 +4,7 @@ import { useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import AppTabs from '@/components/navigation/app-tabs';
+import { AppDataProvider } from '@/features/app-data/app-data-provider';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -12,8 +13,10 @@ export default function TabLayout() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
+      <AppDataProvider>
+        <AnimatedSplashOverlay />
+        <AppTabs />
+      </AppDataProvider>
     </ThemeProvider>
   );
 }

@@ -18,7 +18,7 @@ export function HistoryCard({ onPress }: Props) {
 
       <View style={styles.body}>
         <Text style={styles.title}>Historial de movimientos</Text>
-        <Text style={styles.description}>Consulta tus envíos y recepciones anteriores</Text>
+        <Text style={styles.description}>Consulta tus envíos y estados anteriores</Text>
       </View>
 
       <AppIcon name="chevronRight" size={19} color={Palette.primary} />

@@ -32,5 +32,4 @@ export const MIN_DISTANCE_KM = 1;
 export const RECIPIENT_CODE_LENGTH = 4;
 
 /** Código temporal asignado al usuario durante la sesión actual. */
-export const MOCK_SENDER_CODE = String(Math.floor(1000 + Math.random() * 9000));
 export const MOCK_SELECTED_LOCATION = 'Santa Cruz de la Sierra - Ubicación seleccionada';

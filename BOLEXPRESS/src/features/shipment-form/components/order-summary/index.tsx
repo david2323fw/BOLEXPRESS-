@@ -8,6 +8,7 @@ type Props = {
   vehicle: VehicleId | null;
   total: number | null;
   showRequestButton?: boolean;
+  onRequest?: () => void;
 };
 
 function SummaryRow({ label, value }: { label: string; value: string }) {
@@ -24,6 +25,7 @@ export function OrderSummary({
   vehicle,
   total,
   showRequestButton = false,
+  onRequest,
 }: Props) {
   const vehicleName = vehicle
     ? VEHICLES.find((option) => option.id === vehicle)?.name ?? vehicle
@@ -48,10 +50,11 @@ export function OrderSummary({
         </View>
         {showRequestButton && (
           <Pressable
-            style={styles.requestButton}
-            disabled
+            style={[styles.requestButton, !onRequest && styles.requestButtonDisabled]}
+            onPress={onRequest}
+            disabled={!onRequest}
             accessibilityRole="button"
-            accessibilityState={{ disabled: true }}
+            accessibilityState={{ disabled: !onRequest }}
           >
             <Text style={styles.requestButtonText}>SOLICITAR</Text>
           </Pressable>

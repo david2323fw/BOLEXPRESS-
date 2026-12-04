@@ -25,6 +25,11 @@ export const styles = StyleSheet.create({
   info: {
     padding: 15,
   },
+  destination: {
+    color: Palette.textMuted,
+    fontSize: 12,
+    marginTop: 10,
+  },
   divider: {
     height: 1,
     backgroundColor: Palette.border,

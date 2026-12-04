@@ -1,5 +1,7 @@
 import { ScrollView, Text, TouchableOpacity } from 'react-native';
 
+import { useAppData } from '@/features/app-data/app-data-provider';
+
 import { DistanceStepper } from '../shipment-form/components/distance-stepper';
 import { TextField } from '../shipment-form/components/form-field';
 import { FormHeader } from '../shipment-form/components/form-header';
@@ -8,11 +10,12 @@ import { OrderSummary } from '../shipment-form/components/order-summary';
 import { PhotoPicker } from '../shipment-form/components/photo-picker';
 import { SenderCode } from '../shipment-form/components/sender-code';
 import { VehicleSelector } from '../shipment-form/components/vehicle-selector';
-import { MOCK_SENDER_CODE, RECIPIENT_CODE_LENGTH } from '../shipment-form/constants/vehicles';
+import { RECIPIENT_CODE_LENGTH } from '../shipment-form/constants/vehicles';
 import { useProvincialShipmentForm } from './hooks/use-provincial-shipment-form';
 import { styles } from './provincial-shipment-screen.styles';
 
 export default function ProvincialShipmentScreen() {
+  const { user } = useAppData();
   const form = useProvincialShipmentForm();
   const { fields } = form;
 
@@ -30,7 +33,7 @@ export default function ProvincialShipmentScreen() {
         ENVÍOS PROVINCIALES DENTRO DE SANTA CRUZ
       </Text>
 
-      <SenderCode code={MOCK_SENDER_CODE} />
+      <SenderCode code={user?.senderCode ?? '----'} />
 
       <TextField
         label="Nombre del paquete"

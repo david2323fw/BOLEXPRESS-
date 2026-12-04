@@ -12,6 +12,7 @@ type Props = {
   shipment: {
     title: string;
     code: string;
+    destination: string;
     statusLabel: string;
     steps: ProgressStep[];
   };
@@ -32,6 +33,7 @@ export function TrackingCard({ shipment }: Props) {
           code={shipment.code}
           statusLabel={shipment.statusLabel}
         />
+        <Text style={styles.destination}>Destino: {shipment.destination}</Text>
         <View style={styles.divider} />
         <ProgressSteps steps={shipment.steps} />
       </View>

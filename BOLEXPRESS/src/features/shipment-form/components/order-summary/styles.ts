@@ -68,6 +68,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15,
     borderRadius: 11,
     backgroundColor: Palette.primary,
+  },
+  requestButtonDisabled: {
     opacity: 0.6,
   },
   requestButtonText: {
