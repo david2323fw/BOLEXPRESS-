@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
   },
   tabButtonView: {
     paddingVertical: Spacing.two,
-    paddingHorizontal: Spacing.four,
+    paddingHorizontal: Spacing.three,
     borderRadius: Spacing.three,
     backgroundColor: Palette.primary,
   },

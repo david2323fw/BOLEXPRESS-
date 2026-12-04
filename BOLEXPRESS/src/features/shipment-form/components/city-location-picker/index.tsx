@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Platform, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
-import { showAlert } from '@/utils/show-alert';
+import { showToast } from '@/components/feedback';
 
 import {
   CITY_CENTER,
@@ -32,7 +32,10 @@ export function CityLocationPicker({ location, onPick }: Props) {
 
   const pickCoordinate = (coordinate: Coordinate) => {
     if (!isInsideSantaCruzCity(coordinate)) {
-      showAlert('Zona fuera de cobertura', 'Por ahora los envíos disponibles son dentro de Santa Cruz.');
+      showToast('Por ahora los envíos disponibles son dentro de Santa Cruz.', {
+        type: 'error',
+        title: 'Zona fuera de cobertura',
+      });
       return;
     }
 
@@ -92,6 +95,7 @@ export function CityLocationPicker({ location, onPick }: Props) {
           : 'Elige una recomendación o toca el mapa para marcar el destino.'}
       </Text>
 
+      <Text style={styles.mapHint}>🟠 Partida: Cristo Redentor (2do anillo)</Text>
       {location && <Text style={styles.selected}>✓ Destino: {location.name}</Text>}
     </FormField>
   );

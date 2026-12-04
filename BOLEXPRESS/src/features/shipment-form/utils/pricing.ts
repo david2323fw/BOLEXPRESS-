@@ -1,7 +1,6 @@
-import { VEHICLES, type VehicleId } from '../constants/vehicles';
+import { getVehicle, type VehicleId } from '../constants/vehicles';
 
-/** Precio simulado: tarifa del vehículo × distancia. */
+/** Costo del envío: tarifa por km del medio elegido × distancia desde el origen. */
 export function calculatePrice(vehicleId: VehicleId, distanceKm: number): number {
-  const vehicle = VEHICLES.find((v) => v.id === vehicleId);
-  return vehicle ? vehicle.ratePerKm * distanceKm : 0;
+  return Math.round(getVehicle(vehicleId).ratePerKm * distanceKm);
 }

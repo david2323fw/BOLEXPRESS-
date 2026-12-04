@@ -6,7 +6,7 @@ import MapView, {
   type Region,
 } from 'react-native-maps';
 
-import type { Coordinate, DeliveryLocation } from '../../constants/locations';
+import { ORIGIN, type Coordinate, type DeliveryLocation } from '../../constants/locations';
 import { styles } from './styles';
 
 type Props = {
@@ -44,6 +44,12 @@ export function LocationMap({ center, selected, onSelect }: Props) {
       onRegionChangeComplete={setRegion}
     >
       <UrlTile urlTemplate="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maximumZ={19} />
+      <Marker
+        coordinate={{ latitude: ORIGIN.latitude, longitude: ORIGIN.longitude }}
+        title="Punto de partida"
+        description={ORIGIN.name}
+        pinColor="orange"
+      />
       {selected && (
         <Marker
           coordinate={{ latitude: selected.latitude, longitude: selected.longitude }}

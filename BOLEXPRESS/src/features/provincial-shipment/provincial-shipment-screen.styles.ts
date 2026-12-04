@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: 22,
-    paddingTop: 55,
+    paddingTop: 20,
     paddingBottom: 40 + WebTabBarSpace,
   },
   provinceBadge: {

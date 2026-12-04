@@ -20,6 +20,22 @@ const ICONS = {
   package: { ios: 'shippingbox.fill', android: 'package_2', web: 'package_2' },
   check: { ios: 'checkmark', android: 'check', web: 'check' },
   arrowRight: { ios: 'arrow.right', android: 'arrow_forward', web: 'arrow_forward' },
+  arrowLeft: { ios: 'arrow.left', android: 'arrow_back', web: 'arrow_back' },
+  cart: { ios: 'cart.fill', android: 'shopping_cart', web: 'shopping_cart' },
+  trash: { ios: 'trash.fill', android: 'delete', web: 'delete' },
+  close: { ios: 'xmark', android: 'close', web: 'close' },
+  receipt: { ios: 'doc.text.fill', android: 'receipt_long', web: 'receipt_long' },
+  store: { ios: 'bag.fill', android: 'storefront', web: 'storefront' },
+  minus: { ios: 'minus', android: 'remove', web: 'remove' },
+  logout: {
+    ios: 'rectangle.portrait.and.arrow.right',
+    android: 'logout',
+    web: 'logout',
+  },
+  info: { ios: 'info.circle.fill', android: 'info', web: 'info' },
+  map: { ios: 'map.fill', android: 'map', web: 'map' },
+  login: { ios: 'person.badge.key.fill', android: 'login', web: 'login' },
+  personAdd: { ios: 'person.badge.plus', android: 'person_add', web: 'person_add' },
 } satisfies Record<string, SymbolViewProps['name']>;
 
 export type AppIconName = keyof typeof ICONS;

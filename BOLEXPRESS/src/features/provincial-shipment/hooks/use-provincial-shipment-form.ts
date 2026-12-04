@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { showAlert } from '@/utils/show-alert';
+import { showAlert, showToast } from '@/components/feedback';
 
 import { usePhotoPicker } from '../../shipment-form/hooks/use-photo-picker';
 import {
@@ -40,27 +40,27 @@ export function useProvincialShipmentForm() {
 
   const submit = () => {
     if (!packageName.trim() || !description.trim()) {
-      showAlert('Atención', 'Completa los datos del paquete.');
+      showToast('Completa los datos del paquete.', { type: 'error' });
       return;
     }
 
     if (!municipality.trim()) {
-      showAlert('Atención', 'Completa el municipio o localidad provincial.');
+      showToast('Completa el municipio o localidad provincial.', { type: 'error' });
       return;
     }
 
     if (recipientCode.length !== 4) {
-      showAlert('Atención', 'El código debe tener 4 dígitos.');
+      showToast('El código debe tener 4 dígitos.', { type: 'error' });
       return;
     }
 
     if (!recipientPhone.trim() || !location.trim()) {
-      showAlert('Atención', 'Completa el celular y la ubicación.');
+      showToast('Completa el celular y la ubicación.', { type: 'error' });
       return;
     }
 
     if (!vehicle) {
-      showAlert('Atención', 'Selecciona un tipo de vehículo.');
+      showToast('Selecciona un tipo de vehículo.', { type: 'error' });
       return;
     }
 
@@ -69,6 +69,7 @@ export function useProvincialShipmentForm() {
     showAlert(
       'Solicitud provincial registrada',
       `Destino: ${municipality}\nVehículo: ${vehicle}\nDistancia: ${distanceKm} km\nTotal: Bs ${price}`,
+      'success',
     );
   };
 

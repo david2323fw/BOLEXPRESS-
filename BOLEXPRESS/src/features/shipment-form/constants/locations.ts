@@ -7,9 +7,16 @@ export type DeliveryLocation = Coordinate & {
   name: string;
 };
 
+/** Punto de partida de todos los pedidos: Cristo Redentor, 2do anillo. */
+export const ORIGIN: DeliveryLocation = {
+  name: 'Cristo Redentor - 2do anillo',
+  latitude: -17.7706,
+  longitude: -63.1824,
+};
+
 export const CITY_CENTER: Coordinate = {
-  latitude: -17.7833,
-  longitude: -63.1821,
+  latitude: ORIGIN.latitude,
+  longitude: ORIGIN.longitude,
 };
 
 export const SANTA_CRUZ_LOCATIONS: DeliveryLocation[] = [

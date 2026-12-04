@@ -8,9 +8,41 @@ export const styles = StyleSheet.create({
     backgroundColor: Palette.white,
   },
   content: {
-    paddingHorizontal: 22,
-    paddingTop: 55,
+    width: '100%',
+    maxWidth: 720,
+    alignSelf: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 12,
     paddingBottom: 40 + WebTabBarSpace,
+  },
+  step: {
+    color: Palette.primaryDark,
+    fontSize: 12,
+    fontWeight: '900',
+    letterSpacing: 1,
+    marginTop: 18,
+    marginBottom: 2,
+  },
+  provincialLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: Palette.surfaceSoft,
+    borderRadius: 14,
+    padding: 14,
+    marginBottom: 14,
+  },
+  provincialText: {
+    flex: 1,
+    color: Palette.primaryDark,
+    fontSize: 13,
+    fontWeight: '800',
+  },
+  pressed: {
+    opacity: 0.8,
+  },
+  footerSpace: {
+    height: 20,
   },
   footer: {
     textAlign: 'center',

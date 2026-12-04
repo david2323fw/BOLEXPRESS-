@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
 import { AppIcon } from '@/components/ui/app-icon';
@@ -16,10 +17,12 @@ type Props = {
     statusLabel: string;
     steps: ProgressStep[];
   };
+  /** Contenido extra al final de la tarjeta (detalle y acciones). */
+  children?: ReactNode;
 };
 
 /** Tarjeta de seguimiento: resumen del paquete y barra de progreso. */
-export function TrackingCard({ shipment }: Props) {
+export function TrackingCard({ shipment, children }: Props) {
   return (
     <View style={styles.card}>
       <View style={styles.header}>
@@ -36,6 +39,7 @@ export function TrackingCard({ shipment }: Props) {
         <Text style={styles.destination}>Destino: {shipment.destination}</Text>
         <View style={styles.divider} />
         <ProgressSteps steps={shipment.steps} />
+        {children}
       </View>
     </View>
   );

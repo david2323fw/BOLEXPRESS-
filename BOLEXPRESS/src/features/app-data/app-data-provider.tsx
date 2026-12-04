@@ -12,9 +12,21 @@ export type UserProfile = {
 
 export type ShipmentStatus = 'in_transit' | 'delivered';
 
+/** `package`: paquete enviado a otro usuario. `catalog`: productos del catálogo. */
+export type ShipmentKind = 'package' | 'catalog';
+
+export type OrderItem = {
+  productId: string;
+  name: string;
+  emoji: string;
+  unitPrice: number;
+  quantity: number;
+};
+
 export type ShipmentRecord = {
   id: string;
   userId: string;
+  kind: ShipmentKind;
   packageName: string;
   description: string;
   recipientCode: string;
@@ -24,6 +36,11 @@ export type ShipmentRecord = {
   longitude: number;
   distanceKm: number;
   vehicle: VehicleId;
+  /** Productos del catálogo (vacío en envíos de paquetes). */
+  items: OrderItem[];
+  itemsTotal: number;
+  shippingCost: number;
+  /** itemsTotal + shippingCost */
   total: number;
   photoUris: string[];
   createdAt: string;
@@ -52,6 +69,9 @@ type AppDataContextValue = {
   signOut: () => void;
   recipientCodeExists: (code: string) => boolean;
   registerShipment: (input: NewShipment) => ShipmentRecord;
+  deleteShipment: (id: string) => void;
+  /** Pedidos del usuario que todavía no se entregaron (contador del carrito). */
+  activeOrderCount: number;
 };
 
 const AppDataContext = createContext<AppDataContextValue | null>(null);
@@ -61,10 +81,15 @@ export function AppDataProvider({ children }: PropsWithChildren) {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [shipments, setShipments] = useState<ShipmentRecord[]>([]);
 
+  const activeOrderCount = shipments.filter(
+    (shipment) => shipment.userId === user?.id && shipment.status !== 'delivered',
+  ).length;
+
   const value = useMemo<AppDataContextValue>(
     () => ({
       user,
       shipments,
+      activeOrderCount,
       registerAccount: ({ fullName, phone, email, password }) => {
         const normalizedEmail = normalizeEmail(email);
         if (accounts.some((account) => account.email === normalizedEmail)) {
@@ -107,8 +132,13 @@ export function AppDataProvider({ children }: PropsWithChildren) {
         setShipments((current) => [shipment, ...current]);
         return shipment;
       },
+      deleteShipment: (id) => {
+        setShipments((current) =>
+          current.filter((shipment) => !(shipment.id === id && shipment.userId === user?.id)),
+        );
+      },
     }),
-    [accounts, shipments, user],
+    [accounts, activeOrderCount, shipments, user],
   );
 
   return <AppDataContext.Provider value={value}>{children}</AppDataContext.Provider>;

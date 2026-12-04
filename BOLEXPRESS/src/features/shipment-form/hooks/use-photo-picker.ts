@@ -1,8 +1,8 @@
 import * as ImagePicker from 'expo-image-picker';
 import { useState } from 'react';
-import { Alert, Platform } from 'react-native';
+import { Platform } from 'react-native';
 
-import { showAlert } from '@/utils/show-alert';
+import { showAlert, showDialog, showToast } from '@/components/feedback';
 
 export const MAX_PACKAGE_PHOTOS = 3;
 
@@ -70,7 +70,10 @@ export function usePhotoPicker({ galleryOnly = false }: Options = {}) {
 
   const addPhoto = () => {
     if (remaining <= 0) {
-      showAlert('Límite alcanzado', `Puedes adjuntar hasta ${MAX_PACKAGE_PHOTOS} fotos.`);
+      showToast(`Puedes adjuntar hasta ${MAX_PACKAGE_PHOTOS} fotos.`, {
+        type: 'error',
+        title: 'Límite alcanzado',
+      });
       return;
     }
 
@@ -79,16 +82,27 @@ export function usePhotoPicker({ galleryOnly = false }: Options = {}) {
       return;
     }
 
-    Alert.alert('Agregar fotografía', '¿De dónde quieres obtener la foto?', [
-      { text: 'Galería', onPress: pickFromLibrary },
-      { text: 'Cámara', onPress: takePhoto },
-      { text: 'Cancelar', style: 'cancel' },
-    ]);
+    showDialog({
+      title: 'Agregar fotografía',
+      message: '¿De dónde quieres obtener la foto?',
+      icon: 'package',
+      actions: [
+        { label: 'GALERÍA', style: 'primary', onPress: pickFromLibrary },
+        { label: 'CÁMARA', style: 'primary', onPress: takePhoto },
+        { label: 'Cancelar', style: 'cancel' },
+      ],
+    });
   };
 
   const removePhoto = (uri: string) => {
     setPhotos((current) => current.filter((photo) => photo.uri !== uri));
   };
 
-  return { photos, addPhoto, removePhoto, canAddMore: remaining > 0 };
+  return {
+    photos,
+    addPhoto,
+    removePhoto,
+    clear: () => setPhotos([]),
+    canAddMore: remaining > 0,
+  };
 }
