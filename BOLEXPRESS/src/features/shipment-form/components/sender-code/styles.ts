@@ -10,15 +10,10 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
   },
   code: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: Palette.accent,
-  },
-  tag: {
-    fontSize: 11,
     fontWeight: 'bold',
     color: Palette.accent,
   },

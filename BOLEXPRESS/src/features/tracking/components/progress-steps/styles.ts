@@ -32,6 +32,18 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     color: '#555555',
     fontWeight: '700',
+    textAlign: 'center',
+  },
+  time: {
+    minHeight: 24,
+    maxWidth: 85,
+    fontSize: 9,
+    color: Palette.primary,
+    fontWeight: '800',
+    textAlign: 'center',
+  },
+  timePending: {
+    color: '#999999',
   },
   line: {
     height: 3,

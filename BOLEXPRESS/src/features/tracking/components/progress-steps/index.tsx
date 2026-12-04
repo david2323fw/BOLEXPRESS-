@@ -45,6 +45,9 @@ export function ProgressSteps({ steps }: Props) {
           <View style={styles.step}>
             <StepCircle status={step.status} />
             <Text style={styles.label}>{step.label}</Text>
+            <Text style={[styles.time, step.status === 'pending' && styles.timePending]}>
+              {step.time}
+            </Text>
           </View>
         </Fragment>
       ))}

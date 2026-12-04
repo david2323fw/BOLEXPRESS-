@@ -25,13 +25,7 @@ export default function ProvincialShipmentScreen() {
     >
       <FormHeader />
       <Text
-        style={{
-          textAlign: 'center',
-          color: '#F07819',
-          fontSize: 14,
-          fontWeight: 'bold',
-          marginBottom: 10,
-        }}
+        style={styles.provinceBadge}
       >
         ENVÍOS PROVINCIALES DENTRO DE SANTA CRUZ
       </Text>
@@ -89,6 +83,8 @@ export default function ProvincialShipmentScreen() {
         selected={form.vehicle}
         distanceKm={form.distanceKm}
         onSelect={form.selectVehicle}
+        vehicleIds={['Grande']}
+        label="Vehículo para el envío provincial"
       />
       <OrderSummary distanceKm={form.distanceKm} vehicle={form.vehicle} total={form.total} />
 

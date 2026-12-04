@@ -37,14 +37,42 @@ export const styles = StyleSheet.create({
   totalLabel: {
     color: Palette.dark,
     fontWeight: 'bold',
-    textAlign: 'center',
     fontSize: 14,
   },
   totalValue: {
     color: Palette.accent,
     fontWeight: '900',
-    fontSize: 32,
-    textAlign: 'center',
+    fontSize: 27,
     marginTop: 5,
+  },
+  checkoutRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  checkoutCentered: {
+    justifyContent: 'center',
+  },
+  totalBlock: {
+    flex: 1,
+  },
+  totalCentered: {
+    alignItems: 'center',
+  },
+  requestButton: {
+    minHeight: 48,
+    minWidth: 120,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 15,
+    borderRadius: 11,
+    backgroundColor: Palette.primary,
+    opacity: 0.6,
+  },
+  requestButtonText: {
+    color: Palette.white,
+    fontSize: 13,
+    fontWeight: '900',
   },
 });

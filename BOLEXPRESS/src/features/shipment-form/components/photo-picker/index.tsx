@@ -10,6 +10,7 @@ type Props = {
   canAddMore: boolean;
   onAdd: () => void;
   onRemove: (uri: string) => void;
+  galleryOnly?: boolean;
 };
 
 function PhotoThumbnail({ photo, onRemove }: { photo: PackagePhoto; onRemove: () => void }) {
@@ -29,21 +30,37 @@ function PhotoThumbnail({ photo, onRemove }: { photo: PackagePhoto; onRemove: ()
   );
 }
 
-function EmptyState({ onAdd }: { onAdd: () => void }) {
+function EmptyState({
+  onAdd,
+  galleryOnly,
+}: {
+  onAdd: () => void;
+  galleryOnly: boolean;
+}) {
   return (
     <TouchableOpacity style={styles.box} onPress={onAdd} accessibilityRole="button">
       <Text style={styles.icon}>📷</Text>
       <Text style={styles.title}>AGREGAR FOTOGRAFÍA</Text>
-      <Text style={styles.hint}>Toca para elegir una imagen (máx. {MAX_PACKAGE_PHOTOS})</Text>
+      <Text style={styles.hint}>
+        {galleryOnly
+          ? `Elige desde la galería (máx. ${MAX_PACKAGE_PHOTOS} fotos)`
+          : `Toca para elegir una imagen (máx. ${MAX_PACKAGE_PHOTOS})`}
+      </Text>
     </TouchableOpacity>
   );
 }
 
-export function PhotoPicker({ photos, canAddMore, onAdd, onRemove }: Props) {
+export function PhotoPicker({
+  photos,
+  canAddMore,
+  onAdd,
+  onRemove,
+  galleryOnly = false,
+}: Props) {
   return (
     <FormField label="Fotografía del paquete">
       {photos.length === 0 ? (
-        <EmptyState onAdd={onAdd} />
+        <EmptyState onAdd={onAdd} galleryOnly={galleryOnly} />
       ) : (
         <>
           <View style={styles.grid}>

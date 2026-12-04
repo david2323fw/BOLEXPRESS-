@@ -1,9 +1,8 @@
-import { ScrollView, Text, TouchableOpacity } from 'react-native';
+import { ScrollView, Text } from 'react-native';
 
-import { DistanceStepper } from './components/distance-stepper';
 import { FormHeader } from './components/form-header';
 import { TextField } from './components/form-field';
-import { LocationPicker } from './components/location-picker';
+import { CityLocationPicker } from './components/city-location-picker';
 import { OrderSummary } from './components/order-summary';
 import { PhotoPicker } from './components/photo-picker';
 import { SenderCode } from './components/sender-code';
@@ -56,18 +55,13 @@ export default function ShipmentFormScreen() {
         onChangeText={fields.setRecipientPhone}
       />
 
-      <LocationPicker location={form.location} onPick={form.pickLocation} />
+      <CityLocationPicker location={form.location} onPick={form.pickLocation} />
       <PhotoPicker
         photos={form.photoPicker.photos}
         canAddMore={form.photoPicker.canAddMore}
         onAdd={form.photoPicker.addPhoto}
         onRemove={form.photoPicker.removePhoto}
-      />
-
-      <DistanceStepper
-        distanceKm={form.distanceKm}
-        onIncrease={form.increaseDistance}
-        onDecrease={form.decreaseDistance}
+        galleryOnly
       />
 
       <VehicleSelector
@@ -76,11 +70,12 @@ export default function ShipmentFormScreen() {
         onSelect={form.selectVehicle}
       />
 
-      <OrderSummary distanceKm={form.distanceKm} vehicle={form.vehicle} total={form.total} />
-
-      <TouchableOpacity style={styles.submitButton} onPress={form.submit}>
-        <Text style={styles.submitText}>CALCULAR TOTAL</Text>
-      </TouchableOpacity>
+      <OrderSummary
+        distanceKm={form.distanceKm}
+        vehicle={form.vehicle}
+        total={form.total}
+        showRequestButton
+      />
 
       <Text style={styles.footer}>BOLEXPRESS - Transporte seguro y confiable</Text>
     </ScrollView>

@@ -18,9 +18,11 @@ export function useProvincialShipmentForm() {
   const [recipientCode, setRecipientCode] = useState('');
   const [recipientPhone, setRecipientPhone] = useState('');
   const [location, setLocation] = useState('');
-  const [vehicle, setVehicle] = useState<VehicleId | null>(null);
+  const [vehicle, setVehicle] = useState<VehicleId | null>('Grande');
   const [distanceKm, setDistanceKm] = useState(DEFAULT_DISTANCE_KM);
-  const [total, setTotal] = useState<number | null>(null);
+  const [total, setTotal] = useState<number | null>(
+    calculatePrice('Grande', DEFAULT_DISTANCE_KM),
+  );
   const photoPicker = usePhotoPicker();
 
   const selectVehicle = (id: VehicleId) => {
@@ -29,8 +31,11 @@ export function useProvincialShipmentForm() {
   };
 
   const changeDistance = (delta: number) => {
-    setDistanceKm((km) => Math.max(MIN_DISTANCE_KM, km + delta));
-    setTotal(null);
+    setDistanceKm((km) => {
+      const nextDistance = Math.max(MIN_DISTANCE_KM, km + delta);
+      setTotal(vehicle ? calculatePrice(vehicle, nextDistance) : null);
+      return nextDistance;
+    });
   };
 
   const submit = () => {

@@ -12,7 +12,6 @@ export function SenderCode({ code }: Props) {
     <FormField label="Código del remitente">
       <View style={styles.box}>
         <Text style={styles.code}>{code}</Text>
-        <Text style={styles.tag}>AUTOMÁTICO</Text>
       </View>
     </FormField>
   );

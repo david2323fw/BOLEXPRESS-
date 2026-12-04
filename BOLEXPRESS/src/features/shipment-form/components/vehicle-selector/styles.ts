@@ -19,6 +19,9 @@ export const styles = StyleSheet.create({
     backgroundColor: '#FFF4EB',
     borderWidth: 2,
   },
+  optionDisabled: {
+    opacity: 0.65,
+  },
   emoji: {
     fontSize: 35,
   },

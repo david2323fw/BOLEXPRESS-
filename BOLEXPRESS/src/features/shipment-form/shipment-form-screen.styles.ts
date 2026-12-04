@@ -12,20 +12,6 @@ export const styles = StyleSheet.create({
     paddingTop: 55,
     paddingBottom: 40 + WebTabBarSpace,
   },
-  submitButton: {
-    height: 58,
-    backgroundColor: Palette.accent,
-    borderRadius: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 22,
-    elevation: 3,
-  },
-  submitText: {
-    color: Palette.white,
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
   footer: {
     textAlign: 'center',
     color: '#999999',

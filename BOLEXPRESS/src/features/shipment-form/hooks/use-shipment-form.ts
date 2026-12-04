@@ -1,15 +1,9 @@
 import { useState } from 'react';
 
-import { showAlert } from '@/utils/show-alert';
-
-import {
-  DEFAULT_DISTANCE_KM,
-  MIN_DISTANCE_KM,
-  MOCK_SELECTED_LOCATION,
-  type VehicleId,
-} from '../constants/vehicles';
+import type { DeliveryLocation } from '../constants/locations';
+import type { VehicleId } from '../constants/vehicles';
+import { estimateDeliveryDistanceKm } from '../utils/distance';
 import { calculatePrice } from '../utils/pricing';
-import { validateShipmentForm } from '../utils/validation';
 import { usePhotoPicker } from './use-photo-picker';
 
 /** Toda la lógica y el estado del formulario "Solicitar envío". */
@@ -18,46 +12,15 @@ export function useShipmentForm() {
   const [description, setDescription] = useState('');
   const [recipientCode, setRecipientCode] = useState('');
   const [recipientPhone, setRecipientPhone] = useState('');
-  const [location, setLocation] = useState('');
-  const photoPicker = usePhotoPicker();
+  const [location, setLocation] = useState<DeliveryLocation | null>(null);
+  const photoPicker = usePhotoPicker({ galleryOnly: true });
 
   const [vehicle, setVehicle] = useState<VehicleId | null>(null);
-  const [distanceKm, setDistanceKm] = useState(DEFAULT_DISTANCE_KM);
-  const [total, setTotal] = useState<number | null>(null);
+  const distanceKm = location ? estimateDeliveryDistanceKm(location) : null;
+  const total = vehicle && distanceKm !== null ? calculatePrice(vehicle, distanceKm) : null;
 
   const selectVehicle = (id: VehicleId) => {
     setVehicle(id);
-    setTotal(calculatePrice(id, distanceKm));
-  };
-
-  const changeDistance = (delta: number) => {
-    setDistanceKm((km) => Math.max(MIN_DISTANCE_KM, km + delta));
-    setTotal(null);
-  };
-
-  const pickLocation = () => setLocation(MOCK_SELECTED_LOCATION);
-
-  const submit = () => {
-    const error = validateShipmentForm({
-      packageName,
-      description,
-      recipientCode,
-      recipientPhone,
-      location,
-      vehicle,
-    });
-
-    if (error || !vehicle) {
-      showAlert('Atención', error ?? undefined);
-      return;
-    }
-
-    const price = calculatePrice(vehicle, distanceKm);
-    setTotal(price);
-    showAlert(
-      'Cálculo realizado',
-      `Vehículo: ${vehicle}\nDistancia: ${distanceKm} km\nTotal: Bs ${price}`,
-    );
   };
 
   return {
@@ -72,14 +35,11 @@ export function useShipmentForm() {
       setRecipientPhone,
     },
     location,
-    pickLocation,
+    pickLocation: setLocation,
     photoPicker,
     distanceKm,
-    increaseDistance: () => changeDistance(1),
-    decreaseDistance: () => changeDistance(-1),
     vehicle,
     selectVehicle,
     total,
-    submit,
   };
 }

@@ -32,8 +32,12 @@ function toPackagePhoto(asset: ImagePicker.ImagePickerAsset): PackagePhoto {
   };
 }
 
-/** Estado y acciones para adjuntar fotos del paquete (galería o cámara). */
-export function usePhotoPicker() {
+type Options = {
+  galleryOnly?: boolean;
+};
+
+/** Estado y acciones para adjuntar fotos del paquete. */
+export function usePhotoPicker({ galleryOnly = false }: Options = {}) {
   const [photos, setPhotos] = useState<PackagePhoto[]>([]);
   const remaining = MAX_PACKAGE_PHOTOS - photos.length;
 
@@ -64,14 +68,13 @@ export function usePhotoPicker() {
     addAssets(result);
   };
 
-  /** Pregunta el origen de la foto. En web sólo existe "elegir archivo". */
   const addPhoto = () => {
     if (remaining <= 0) {
       showAlert('Límite alcanzado', `Puedes adjuntar hasta ${MAX_PACKAGE_PHOTOS} fotos.`);
       return;
     }
 
-    if (Platform.OS === 'web') {
+    if (galleryOnly || Platform.OS === 'web') {
       pickFromLibrary();
       return;
     }
